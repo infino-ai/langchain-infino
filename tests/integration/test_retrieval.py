@@ -1,7 +1,5 @@
 """Integration tests for filtering, hybrid/BM25 retrieval, MMR, and SQL."""
 
-from typing import Optional
-
 import infino
 import pyarrow as pa
 import pytest
@@ -189,7 +187,7 @@ def test_tuning_kwargs_are_rejected(store: InfinoVectorStore) -> None:
 
 
 @pytest.mark.parametrize("analyzer", [None, "standard"])
-def test_text_index_keeps_non_ascii_terms(tmp_path, analyzer: Optional[str]) -> None:
+def test_text_index_keeps_non_ascii_terms(tmp_path, analyzer: str | None) -> None:
     connection = infino.connect(str(tmp_path / "unicode-db"))
     store = InfinoVectorStore.from_texts(
         ["un café à Paris", "plain ascii text"],

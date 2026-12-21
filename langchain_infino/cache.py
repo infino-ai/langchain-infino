@@ -7,7 +7,7 @@ threshold. One small Infino table, no extra infrastructure.
 
 from __future__ import annotations
 
-from typing import Any, Optional, cast
+from typing import Any, cast
 
 import infino
 import pyarrow as pa
@@ -45,7 +45,7 @@ class InfinoSemanticCache(BaseCache):
         connection: infino.Connection,
         embedding: Embeddings,
         *,
-        dim: Optional[int] = None,
+        dim: int | None = None,
         table_name: str = "langchain_llm_cache",
         score_threshold: float = DEFAULT_CACHE_DISTANCE_THRESHOLD,
     ) -> None:

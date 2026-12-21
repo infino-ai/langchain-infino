@@ -7,7 +7,7 @@ entirely in the engine.
 
 from __future__ import annotations
 
-from typing import Any, Optional
+from typing import Any
 
 from langchain_core.callbacks import CallbackManagerForRetrieverRun
 from langchain_core.documents import Document
@@ -55,7 +55,7 @@ class InfinoBM25Retriever(BaseRetriever):
 
     vectorstore: InfinoVectorStore
     k: int = DEFAULT_K
-    mode: Optional[SearchMode] = None
+    mode: SearchMode | None = None
 
     model_config = ConfigDict(arbitrary_types_allowed=True)
 

@@ -39,7 +39,7 @@ Or with [uv](https://docs.astral.sh/uv/):
 uv add langchain-infino
 ```
 
-Requires Python 3.9+. `infino`, `langchain-core`, `pyarrow`, and `numpy` are
+Requires Python 3.10+. `infino`, `langchain-core`, `pyarrow`, and `numpy` are
 installed as dependencies. Bring your own embeddings provider separately (e.g.
 `pip install langchain-openai`).
 
@@ -357,8 +357,8 @@ full Unicode lowercasing, so accented and non-Latin terms like `café` stay
 searchable. It is the only analyzer. `analyzer="standard"` is accepted, and any
 other name raises at table creation.
 
-A table created with the removed `ascii_lower` analyzer does not open on
-infino 0.11 or later. Copy its rows out with infino 0.10, then re-create it.
+Tables created with the old `ascii_lower` analyzer (infino 0.10 and earlier)
+do not open on current engines. Re-create them.
 
 ## Recall and maintenance
 

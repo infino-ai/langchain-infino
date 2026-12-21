@@ -7,7 +7,7 @@ name = "langchain-infino"
 version = "0.4.0"
 description = "LangChain integration for Infino — vector, BM25, and hybrid retrieval over one engine on object storage."
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 license = { text = "Apache-2.0" }
 authors = [{ name = "Team Infino AI" }]
 keywords = [
@@ -21,7 +21,6 @@ classifiers = [
     "License :: OSI Approved :: Apache Software License",
     "Operating System :: OS Independent",
     "Programming Language :: Python :: 3",
-    "Programming Language :: Python :: 3.9",
     "Programming Language :: Python :: 3.10",
     "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
@@ -33,7 +32,7 @@ classifiers = [
 ]
 dependencies = [
     "langchain-core>=0.3",
-    "infino>=0.11.13,<0.12",
+    "infino>=1.2,<2",
     "pyarrow>=14",
     "numpy>=1.26",
 ]
@@ -67,12 +66,7 @@ module = ["pyarrow", "pyarrow.*", "infino", "infino.*"]
 ignore_missing_imports = true
 
 [tool.ruff]
-target-version = "py39"
+target-version = "py310"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
-
-# Pydantic evaluates field annotations at runtime, and PEP 604 unions
-# (`X | None`) fail there on Python 3.9 — keep Optional/Union forms.
-[tool.ruff.lint.pyupgrade]
-keep-runtime-typing = true
