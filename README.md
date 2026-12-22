@@ -91,8 +91,8 @@ retriever = store.as_retriever()
 The store operates on any `infino.Connection`, so it runs against local disk
 or cloud object storage unchanged — the URI and `storage_options` you pass to
 `infino.connect` are the only difference. Keys are the standard `object_store`
-config strings (`aws_*` / `azure_*`); ambient credentials (IAM role, env vars)
-need no `storage_options` at all.
+config strings (`aws_*` / `azure_*`); ambient cloud identity (an IAM
+role or managed identity) needs no `storage_options` at all.
 
 ```python
 # Amazon S3 (or S3-compatible: set aws_endpoint, aws_allow_http for MinIO/R2).
@@ -499,4 +499,3 @@ make clean        # remove build artifacts and caches
 ## License
 
 Apache-2.0.
-</content>
