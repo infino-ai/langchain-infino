@@ -10,7 +10,7 @@
 #
 # Note pip has no `versioning-strategy`: an in-range engine release updates
 # nothing here because the project has no lockfile, and an out-of-range one
-# (a new 0.x minor) opens the PR that starts the compatibility bump.
+# (a new major) opens the PR that starts the compatibility bump.
 version: 2
 updates:
   - package-ecosystem: pip
